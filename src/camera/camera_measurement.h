@@ -10,6 +10,9 @@ namespace sensor_model {
 struct CameraMeasurement {
     GrayImage image;
     double time_stamp_s = 0.0;
+    // Params for rolling shutter camera.
+    double rs_read_out_time_s = 0.0;
+    int32_t rs_mid_row_index = 0;
 };
 
 }  // namespace sensor_model
