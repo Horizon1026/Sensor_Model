@@ -71,9 +71,9 @@ struct VisualMixMeasure {
     MatImg image_mat;
     // Measure from ToF.
     float image_center_depth_m = 0;
-    // Params for rolling shutter camera.
-    double rs_read_out_time_s = 0.0;
-    int32_t rs_mid_row_index = 0;
+    // Params for stereo rolling shutter camera.
+    std::array<double, 2> all_rs_camera_read_out_time_s = {0.0, 0.0};
+    std::array<int32_t, 2> all_rs_camera_mid_row_index = {0, 0};
 };
 
 }  // namespace sensor_model
