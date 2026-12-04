@@ -26,11 +26,12 @@ public:
     static bool ParseOneMeasureFromFile(const std::string &file_path, const double &time_stamp_offset_s, LidarMeasurement &measure);
 
     void RemoveLowIntensityPoints(LidarMeasurement &measure);
-    bool ConvertPcdFileToPoints(const std::string &pcd_file, std::vector<Vec3> &points);
-    float ComputeRatioOfZeroIntensityPoints(const LidarMeasurement &measure);
-    void DownsampleLidarScan(const std::vector<Vec3> &all_raw_p_l, const uint32_t max_num_of_downsampled_points, std::vector<Vec3> &all_downsampled_p_l,
-                             const float radius = 40.0f, const float voxel_step = 1.0f);
-    void ElevationCompensation(const std::vector<Vec3> &all_raw_p_l, const float elevation_rad, std::vector<Vec3> &all_p_l);
+    static void FixTimeStampIfNeeded(LidarMeasurement &measure);
+    static bool ConvertPcdFileToPoints(const std::string &pcd_file, std::vector<Vec3> &points);
+    static float ComputeRatioOfZeroIntensityPoints(const LidarMeasurement &measure);
+    static void DownsampleLidarScan(const std::vector<Vec3> &all_raw_p_l, const uint32_t max_num_of_downsampled_points, std::vector<Vec3> &all_downsampled_p_l,
+                                    const float radius = 40.0f, const float voxel_step = 1.0f);
+    static void ElevationCompensation(const std::vector<Vec3> &all_raw_p_l, const float elevation_rad, std::vector<Vec3> &all_p_l);
 
     // Reference for member variables.
     Options &options() { return options_; }

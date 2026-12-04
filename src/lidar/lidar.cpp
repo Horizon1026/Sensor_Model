@@ -88,6 +88,40 @@ void Lidar::RemoveLowIntensityPoints(LidarMeasurement &measure) {
     }
 }
 
+void Lidar::FixTimeStampIfNeeded(LidarMeasurement &measure) {
+    const uint32_t point_num = measure.raw_points.size();
+    RETURN_IF(point_num == 0);
+
+    int32_t min_time_point_idx = 0;
+    int32_t max_time_point_idx = 0;
+    double min_time_stamp_s = measure.time_stamp_s_of_points[min_time_point_idx];
+    double max_time_stamp_s = measure.time_stamp_s_of_points[max_time_point_idx];
+    for (uint32_t i = 0; i < measure.raw_points.size(); ++i) {
+        const auto &time_stamp_s_of_point = measure.time_stamp_s_of_points[i];
+        if (time_stamp_s_of_point < min_time_stamp_s) {
+            min_time_stamp_s = time_stamp_s_of_point;
+            min_time_point_idx = i;
+        }
+        if (time_stamp_s_of_point > max_time_stamp_s) {
+            max_time_stamp_s = time_stamp_s_of_point;
+            max_time_point_idx = i;
+        }
+    }
+
+    std::swap(measure.raw_points[0], measure.raw_points[min_time_point_idx]);
+    std::swap(measure.raw_points[point_num - 1], measure.raw_points[max_time_point_idx]);
+    std::swap(measure.time_stamp_s_of_points[0], measure.time_stamp_s_of_points[min_time_point_idx]);
+    std::swap(measure.time_stamp_s_of_points[point_num - 1], measure.time_stamp_s_of_points[max_time_point_idx]);
+    if (!measure.intensity_of_points.empty()) {
+        std::swap(measure.intensity_of_points[0], measure.intensity_of_points[min_time_point_idx]);
+        std::swap(measure.intensity_of_points[point_num - 1], measure.intensity_of_points[max_time_point_idx]);
+    }
+    if (!measure.undistorted_points.empty()) {
+        std::swap(measure.undistorted_points[0], measure.undistorted_points[min_time_point_idx]);
+        std::swap(measure.undistorted_points[point_num - 1], measure.undistorted_points[max_time_point_idx]);
+    }
+}
+
 float Lidar::ComputeRatioOfZeroIntensityPoints(const LidarMeasurement &measure) {
     float ratio = 0.0;
     if (measure.intensity_of_points.empty()) {

@@ -84,7 +84,6 @@ int main(int argc, char **argv) {
 
     // Choose the loader according to the file extension.
     std::vector<Vec3> points;
-    Lidar lidar;
     bool parsed = false;
     std::string ext = point_file.substr(point_file.find_last_of('.') + 1);
     for (auto &c: ext) {
@@ -93,7 +92,7 @@ int main(int argc, char **argv) {
     if (ext == "txt") {
         parsed = LoadLidarMeasurements(point_file, points);
     } else if (ext == "pcd") {
-        parsed = lidar.ConvertPcdFileToPoints(point_file, points);
+        parsed = Lidar::ConvertPcdFileToPoints(point_file, points);
     } else {
         ReportError("Unsupported file extension [" << ext << "], expected a .txt or .pcd file.");
         return 0;
