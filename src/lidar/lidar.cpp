@@ -73,6 +73,10 @@ void Lidar::RemoveLowIntensityPoints(LidarMeasurement &measure) {
         }
     }
 
+    // Front and back of points can not be removed.
+    status.front() = 1;
+    status.back() = 1;
+
     // Apply ReduceVectorByStatus to all non-empty vectors.
     if (!measure.time_stamp_s_of_points.empty()) {
         slam_utility::SlamOperation::ReduceVectorByStatus(status, measure.time_stamp_s_of_points);
@@ -120,6 +124,7 @@ void Lidar::FixTimeStampIfNeeded(LidarMeasurement &measure) {
         std::swap(measure.undistorted_points[0], measure.undistorted_points[min_time_point_idx]);
         std::swap(measure.undistorted_points[point_num - 1], measure.undistorted_points[max_time_point_idx]);
     }
+    measure.time_stamp_s = measure.time_stamp_s_of_points[point_num - 1];
 }
 
 float Lidar::ComputeRatioOfZeroIntensityPoints(const LidarMeasurement &measure) {
